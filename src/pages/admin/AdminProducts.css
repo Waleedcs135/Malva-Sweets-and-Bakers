@@ -1,0 +1,20 @@
+.admin-products-toolbar {
+  display: grid;
+  grid-template-columns: 1fr minmax(200px, 260px);
+  gap: 14px;
+  align-items: end;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.admin-products-toolbar .admin-field {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .admin-products-toolbar {
+    grid-template-columns: 1fr;
+  }
+}

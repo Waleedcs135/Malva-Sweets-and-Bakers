@@ -1,21 +1,40 @@
 .search-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: 100dvw;
+  max-height: 100dvh;
   background-color: rgba(255, 255, 255, 0.98);
-  z-index: 2000;
+  color: var(--color-text-dark);
   overflow-y: auto;
+}
+
+.search-overlay[open] {
   display: flex;
   flex-direction: column;
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.search-overlay:modal {
+  overscroll-behavior: contain;
+}
+
+.search-overlay::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .search-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 40px 20px;
+  gap: 12px;
+  padding: max(24px, env(safe-area-inset-top, 0px)) 20px 24px;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -23,6 +42,7 @@
   display: flex;
   align-items: center;
   flex: 1;
+  min-width: 0;
   max-width: 800px;
   margin: 0 auto;
   position: relative;
@@ -39,10 +59,14 @@
   border: none;
   background: transparent;
   font-family: var(--font-heading);
-  font-size: 2.5rem;
+  font-size: clamp(1.1rem, 0.9rem + 1.6vw, 2.25rem);
   color: var(--color-text-dark);
-  padding: 10px 10px 10px 50px;
-  outline: none;
+  padding: 10px 10px 10px 44px;
+}
+
+.search-input:focus-visible {
+  outline: 2px solid var(--color-text-dark);
+  outline-offset: 4px;
 }
 
 .search-input::placeholder {
@@ -52,11 +76,17 @@
 .close-search-btn {
   background: none;
   border: none;
-  font-size: 3rem;
+  font-size: 2.5rem;
   color: var(--color-text-dark);
   cursor: pointer;
   line-height: 1;
-  padding: 0 20px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
   transition: transform 0.3s ease;
 }
 
@@ -66,7 +96,7 @@
 
 .search-results {
   flex: 1;
-  padding: 40px 20px;
+  padding: clamp(20px, 3vw, 40px) 20px;
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
@@ -81,16 +111,21 @@
 
 @media (max-width: 768px) {
   .search-header {
-    padding: 20px;
+    padding: max(18px, env(safe-area-inset-top, 0px)) 16px 16px;
+    gap: 8px;
   }
-  
+
   .search-input {
-    font-size: 1.5rem;
-    padding-left: 35px;
+    padding-left: 34px;
   }
-  
+
   .search-icon {
     width: 20px;
     height: 20px;
+  }
+
+  .close-search-btn {
+    padding: 0;
+    font-size: 2rem;
   }
 }

@@ -1,0 +1,124 @@
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-kpi-card {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 20px 22px;
+}
+
+.admin-kpi-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
+  margin-bottom: 8px;
+}
+
+.admin-kpi-value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem);
+  color: var(--color-text-dark);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.admin-kpi-sub {
+  font-size: 0.84rem;
+  color: var(--color-text-light);
+}
+
+.admin-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.admin-quick-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 20px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-dark);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.admin-quick-card:hover {
+  border-color: var(--color-text-dark);
+  transform: translateY(-2px);
+  color: var(--color-text-dark);
+}
+
+.admin-quick-card strong {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.admin-quick-card span {
+  font-size: 0.82rem;
+  color: var(--color-text-light);
+}
+
+.admin-overview-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.admin-overview-table-header h2 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.admin-status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid #d5d5d5;
+  background-color: #f5f5f5;
+  color: var(--color-text-dark);
+}
+
+.admin-status-badge.status-confirmed,
+.admin-status-badge.status-completed {
+  background-color: #eef7ee;
+  border-color: #8bc34a;
+  color: #1b5e20;
+}
+
+.admin-status-badge.status-cancelled {
+  background-color: #fff4f4;
+  border-color: #e59a9a;
+  color: #9e1c1c;
+}
+
+@media (max-width: 960px) {
+  .admin-kpi-grid,
+  .admin-quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .admin-kpi-grid,
+  .admin-quick-actions {
+    grid-template-columns: 1fr;
+  }
+}

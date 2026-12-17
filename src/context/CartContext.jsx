@@ -1,23 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-
-const CartContext = createContext();
-
-export const useCart = () => {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error('useCart must be used within a CartProvider');
-  }
-  return context;
-};
-
-// Parse price string like "Rs. 1,200" or "Rs. 600 / kg" to a number
-const parsePrice = (priceStr) => {
-  const match = priceStr.match(/[\d,]+/);
-  if (match) {
-    return parseInt(match[0].replace(/,/g, ''), 10);
-  }
-  return 0;
-};
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { CartContext } from './useCart';
+import { formatProductPrice, parsePrice } from '../utils/formatters';
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
@@ -31,55 +14,97 @@ export const CartProvider = ({ children }) => {
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
 
   // Persist cart to localStorage
   useEffect(() => {
-    localStorage.setItem('malwa-cart', JSON.stringify(cartItems));
+    try {
+      localStorage.setItem('malwa-cart', JSON.stringify(cartItems));
+    } catch {
+      // Ignore storage quota or private browsing write failures
+    }
   }, [cartItems]);
 
-  // Show toast notification
-  const showToast = useCallback((message, product) => {
-    setToast({ message, product, id: Date.now() });
-    setTimeout(() => setToast(null), 2500);
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+    };
   }, []);
 
-  const addToCart = useCallback((product) => {
-    setCartItems(prev => {
-      const existing = prev.find(item => item.id === product.id);
-      if (existing) {
-        return prev.map(item =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-      return [...prev, { ...product, numericPrice: parsePrice(product.price), quantity: 1 }];
+  // Show toast notification (supports optional actionUrl/actionLabel for WhatsApp receipt fallback)
+  const showToast = useCallback((message, product, options = {}) => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    const duration = options.duration ?? (options.actionUrl ? 8000 : 2500);
+    setToast({
+      message,
+      product,
+      actionUrl: options.actionUrl || null,
+      actionLabel: options.actionLabel || null,
+      id: Date.now(),
     });
-    showToast('Added to cart', product);
-  }, [showToast]);
+    toastTimerRef.current = setTimeout(() => setToast(null), duration);
+  }, []);
+
+  const addToCart = useCallback(
+    (product, quantity = 1) => {
+      const qty = Math.max(1, parseInt(quantity, 10) || 1);
+      const numericPrice = product.numericPrice ?? parsePrice(product.price);
+      const formattedPrice = formatProductPrice(product.price ?? numericPrice, product.unit);
+      const image = product.image_url || product.image || '/images/category-cakes.webp';
+
+      setCartItems((prev) => {
+        const existing = prev.find((item) => item.id === product.id);
+        if (existing) {
+          return prev.map((item) =>
+            item.id === product.id ? { ...item, quantity: item.quantity + qty } : item
+          );
+        }
+        return [
+          ...prev,
+          {
+            ...product,
+            image,
+            price: formattedPrice,
+            numericPrice,
+            quantity: qty,
+          },
+        ];
+      });
+      showToast(qty > 1 ? `Added ${qty} to cart` : 'Added to cart', { ...product, image });
+    },
+    [showToast]
+  );
 
   const removeFromCart = useCallback((productId) => {
-    setCartItems(prev => prev.filter(item => item.id !== productId));
+    setCartItems((prev) => prev.filter((item) => item.id !== productId));
   }, []);
 
-  const updateQuantity = useCallback((productId, quantity) => {
-    if (quantity < 1) {
-      removeFromCart(productId);
-      return;
-    }
-    setCartItems(prev =>
-      prev.map(item =>
-        item.id === productId ? { ...item, quantity } : item
-      )
-    );
-  }, [removeFromCart]);
+  const updateQuantity = useCallback(
+    (productId, quantity) => {
+      if (quantity < 1) {
+        removeFromCart(productId);
+        return;
+      }
+      setCartItems((prev) =>
+        prev.map((item) => (item.id === productId ? { ...item, quantity } : item))
+      );
+    },
+    [removeFromCart]
+  );
 
   const clearCart = useCallback(() => {
     setCartItems([]);
   }, []);
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = cartItems.reduce((sum, item) => sum + (item.numericPrice || parsePrice(item.price)) * item.quantity, 0);
+  const totalPrice = cartItems.reduce(
+    (sum, item) => sum + (item.numericPrice ?? parsePrice(item.price)) * item.quantity,
+    0
+  );
 
   const value = {
     cartItems,
@@ -87,6 +112,7 @@ export const CartProvider = ({ children }) => {
     removeFromCart,
     updateQuantity,
     clearCart,
+    showToast,
     totalItems,
     totalPrice,
     isCartOpen,
@@ -94,9 +120,5 @@ export const CartProvider = ({ children }) => {
     toast,
   };
 
-  return (
-    <CartContext.Provider value={value}>
-      {children}
-    </CartContext.Provider>
-  );
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };

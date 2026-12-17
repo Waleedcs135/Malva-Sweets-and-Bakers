@@ -1,25 +1,27 @@
 .gifting-section {
   background-color: var(--color-bg);
-  padding: 80px 0;
+  padding: clamp(2.75rem, 1.75rem + 3.5vw, 5rem) 0;
   text-align: center;
 }
 
 .gifting-intro {
   max-width: 800px;
-  margin: 0 auto 50px auto;
+  margin: 0 auto clamp(28px, 4vw, 50px) auto;
 }
 
 .gifting-intro p {
-  font-size: 1.1rem;
+  font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.1rem);
   color: var(--color-text-light);
   line-height: 1.8;
 }
 
 .gifting-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin-top: 40px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 30px);
+  margin-top: clamp(24px, 3.5vw, 40px);
+  list-style: none;
+  padding: 0;
 }
 
 .gifting-card {
@@ -28,12 +30,21 @@
 }
 
 .gifting-img {
+  position: relative;
   width: 100%;
-  padding-bottom: 100%; /* 1:1 Aspect Ratio */
-  background-size: cover;
-  background-position: center;
-  margin-bottom: 20px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background-color: var(--color-bg-alt);
+  margin-bottom: 16px;
   transition: transform 0.5s ease;
+}
+
+.gifting-img-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .gifting-card:hover .gifting-img {
@@ -42,19 +53,23 @@
 
 .gifting-card h3 {
   font-family: var(--font-body);
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.2rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-dark);
 }
 
-@media (max-width: 768px) {
+.gifting-cta-row {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+@media (max-width: 640px) {
   .gifting-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  
+
   .gifting-img {
-    padding-bottom: 60%;
+    aspect-ratio: 16 / 10;
   }
 }

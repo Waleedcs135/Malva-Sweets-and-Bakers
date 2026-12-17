@@ -1,4 +1,4 @@
-import React from 'react';
+import { Link } from 'react-router-dom';
 import './Tradition.css';
 
 const Tradition = () => {
@@ -10,7 +10,7 @@ const Tradition = () => {
           <p>
             Malva Sweets and Bakers is a culture, tradition, lifestyle and class of Pakistan, with a legacy of providing the finest quality baked goods and traditional sweets. We believe in making this world a better place by sharing love, empathy and happiness.
           </p>
-          <a href="#about-us" className="btn-outline">Read More</a>
+          <Link to="/about" className="btn-outline">Read More</Link>
         </div>
       </div>
     </section>

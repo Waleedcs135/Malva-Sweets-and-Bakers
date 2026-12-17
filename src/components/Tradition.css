@@ -1,6 +1,6 @@
 .tradition-section {
   background-color: var(--color-bg-alt);
-  padding: 100px 0;
+  padding: clamp(3rem, 2rem + 4vw, 6.25rem) 0;
   text-align: center;
 }
 
@@ -9,24 +9,14 @@
 }
 
 .tradition-title {
-  font-size: 3rem;
-  margin-bottom: 30px;
+  font-size: clamp(1.85rem, 1.3rem + 2vw, 3rem);
+  margin-bottom: clamp(18px, 3vw, 30px);
   color: var(--color-text-dark);
 }
 
 .tradition-content p {
-  font-size: 1.1rem;
+  font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.1rem);
   color: var(--color-text-light);
   line-height: 1.8;
-  margin-bottom: 40px;
-}
-
-@media (max-width: 768px) {
-  .tradition-section {
-    padding: 60px 0;
-  }
-  
-  .tradition-title {
-    font-size: 2rem;
-  }
+  margin-bottom: clamp(24px, 3vw, 40px);
 }

@@ -1,11 +1,12 @@
 .hero {
   position: relative;
-  height: 100vh;
-  min-height: 600px;
+  height: auto;
+  min-height: clamp(460px, calc(100dvh - var(--header-height)), 760px);
   display: flex;
   align-items: center;
   overflow: hidden;
-  margin-top: 90px; /* Offset for header */
+  padding-block: clamp(3rem, 6dvh, 5.5rem);
+  margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px)); /* Offset for header */
 }
 
 .hero-bg {
@@ -33,8 +34,8 @@
   position: relative;
   z-index: 2;
   max-width: 600px;
-  padding: 0 40px;
-  margin-left: 10%;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  margin-left: clamp(0px, 6vw, 10%);
 }
 
 .hero-subtitle {
@@ -48,7 +49,7 @@
 }
 
 .hero-title {
-  font-size: 4.5rem;
+  font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4.5rem);
   line-height: 1.1;
   margin-bottom: 25px;
   color: var(--color-text-dark);
@@ -56,9 +57,9 @@
 }
 
 .hero-desc {
-  font-size: 1.1rem;
+  font-size: clamp(0.98rem, 0.9rem + 0.35vw, 1.1rem);
   color: var(--color-text-light);
-  margin-bottom: 40px;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   line-height: 1.8;
   max-width: 450px;
   animation-delay: 0.5s;
@@ -70,22 +71,27 @@
 
 @media (max-width: 768px) {
   .hero {
-    height: 80vh;
+    min-height: clamp(420px, 72dvh, 580px);
   }
-  
+
   .hero-bg::after {
     background: linear-gradient(to top, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.2) 100%);
   }
 
   .hero-content {
-    margin-left: 0;
+    margin: 0 auto;
     padding: 0 20px;
     text-align: center;
-    margin: 0 auto;
-    margin-top: 20vh;
   }
 
-  .hero-title {
-    font-size: 3rem;
+  .hero-desc {
+    margin-inline: auto;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-block: 2rem;
   }
 }

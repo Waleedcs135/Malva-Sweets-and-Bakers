@@ -1,0 +1,73 @@
+.admin-filter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.admin-filter-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-order-search {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #d5d5d5;
+  background-color: #ffffff;
+  color: var(--color-text-dark);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  min-width: 210px;
+}
+
+.admin-order-meta {
+  color: var(--color-text-light);
+  font-size: 0.82rem;
+}
+
+.admin-order-note {
+  font-style: italic;
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+
+.admin-order-breakdown {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}
+
+.admin-order-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.admin-order-items li {
+  margin-bottom: 4px;
+}
+
+.admin-status-select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #d5d5d5;
+  background: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .admin-filter-row {
+    width: 100%;
+  }
+
+  .admin-order-search,
+  .admin-status-select {
+    width: 100%;
+    min-width: 0;
+  }
+}

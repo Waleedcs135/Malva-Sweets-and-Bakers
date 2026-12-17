@@ -1,0 +1,139 @@
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: clamp(14px, 2.2vw, 30px);
+  margin-top: clamp(20px, 3vw, 40px);
+  list-style: none;
+  padding: 0;
+}
+
+.product-card {
+  text-align: left;
+}
+
+.product-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-bg-alt);
+  margin-bottom: 15px;
+}
+
+.product-image-link {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-color: var(--color-bg-alt);
+  overflow: hidden;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.product-overlay {
+  position: absolute;
+  bottom: -56px;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 10px;
+  text-align: center;
+  transition: bottom 0.3s ease;
+}
+
+.product-card:hover .product-overlay,
+.product-card:focus-within .product-overlay {
+  bottom: 0;
+}
+
+.add-to-cart-btn {
+  background: transparent;
+  border: 1px solid var(--color-text-dark);
+  color: var(--color-text-dark);
+  padding: 8px 20px;
+  min-height: 40px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+  background: var(--color-text-dark);
+  color: white;
+}
+
+.add-to-cart-btn.added {
+  background: var(--color-text-dark);
+  color: white;
+  pointer-events: none;
+}
+
+.product-info {
+  padding: 5px 0;
+}
+
+.product-name {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.1rem);
+  line-height: 1.35;
+  color: var(--color-text-dark);
+  margin-bottom: 5px;
+}
+
+.product-name a {
+  color: inherit;
+}
+
+.product-name a:hover {
+  color: var(--color-secondary);
+}
+
+.product-price {
+  font-size: 1rem;
+  color: var(--color-text-light);
+  font-weight: 600;
+}
+
+@media (hover: none), (max-width: 768px) {
+  .product-img-wrapper {
+    overflow: visible;
+    background-color: transparent;
+    margin-bottom: 10px;
+  }
+
+  .product-overlay {
+    position: static;
+    padding: 8px 0 0;
+    background: transparent;
+  }
+
+  .add-to-cart-btn {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 359px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
