@@ -2,14 +2,14 @@
   background-color: var(--color-bg);
   color: var(--color-text-dark);
   border-top: 1px solid var(--color-border);
-  padding-top: 60px;
+  padding-top: clamp(32px, 4vw, 44px);
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.8fr);
   gap: clamp(24px, 3vw, 40px);
-  margin-bottom: clamp(36px, 5vw, 60px);
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
 
 .footer-col h2 {
@@ -53,29 +53,61 @@
   padding: 0;
 }
 
-.social-links a,
-.social-badge {
-  display: flex;
+.footer-col .social-links a {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--color-border);
+  padding: 0;
+  line-height: 0;
+  border: none;
   border-radius: 50%;
-  color: var(--color-text-dark);
-  font-size: 0.85rem;
-  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.social-badge {
-  opacity: 0.65;
-  cursor: default;
+.footer-col .social-links li {
+  margin-bottom: 0;
 }
 
-.social-links a:hover {
-  background-color: var(--color-text-dark);
-  color: white;
-  border-color: var(--color-text-dark);
+.social-links svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.footer-col .social-links a.social-facebook {
+  background-color: #1877f2;
+}
+
+.footer-col .social-links a.social-instagram {
+  background: radial-gradient(
+    circle at 30% 107%,
+    #fdf497 0%,
+    #fdf497 5%,
+    #fd5949 45%,
+    #d6249f 60%,
+    #285aeb 90%
+  );
+}
+
+.footer-col .social-links a.social-twitter {
+  background-color: #1da1f2;
+}
+
+.footer-col .social-links a:hover {
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.06);
+}
+
+.footer-col .social-links a:focus-visible {
+  outline: 2px solid var(--color-text-dark);
+  outline-offset: 3px;
 }
 
 .contact-details {
@@ -104,10 +136,10 @@
     align-items: center;
   }
 
-  .social-links a,
-  .social-badge {
+  .footer-col .social-links a {
     width: 44px;
     height: 44px;
+    justify-content: center;
   }
 }
 

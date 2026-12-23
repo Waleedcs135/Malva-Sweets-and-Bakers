@@ -49,6 +49,16 @@ create index if not exists idx_products_category_id on public.products (category
 create index if not exists idx_products_featured_stock on public.products (is_featured, in_stock);
 create index if not exists idx_orders_created_at on public.orders (created_at desc);
 
+-- Grant table & schema privileges (required on newer Supabase projects alongside RLS)
+grant usage on schema public to anon, authenticated;
+grant select on table public.categories to anon;
+grant select on table public.products to anon;
+grant insert on table public.orders to anon;
+grant all on table public.categories to authenticated;
+grant all on table public.products to authenticated;
+grant all on table public.orders to authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 -- Enable Row Level Security (RLS)
 alter table public.categories enable row level security;
 alter table public.products enable row level security;

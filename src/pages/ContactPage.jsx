@@ -129,11 +129,22 @@ const ContactPage = () => {
                 <h3>Social</h3>
                 <p>
                   <a
+                    className="contact-social-link"
                     href="https://www.facebook.com/malvasweetsandbakers/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Facebook &mdash; Malva Sweets &amp; Bakers
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M13.5 22v-8.2h2.75l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
+                    </svg>
+                    <span>Facebook &mdash; Malva Sweets &amp; Bakers</span>
                   </a>
                 </p>
               </div>

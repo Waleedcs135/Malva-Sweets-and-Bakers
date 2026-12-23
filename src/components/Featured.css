@@ -1,8 +1,8 @@
 .featured-section {
   width: 100%;
   height: auto;
-  min-height: clamp(360px, 55dvh, 520px);
-  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  min-height: clamp(300px, 44dvh, 420px);
+  padding: clamp(2.25rem, 4vw, 3.5rem) 0;
   background-image: linear-gradient(rgba(17, 17, 17, 0.7), rgba(17, 17, 17, 0.7)), url('/images/featured-chocolate-cake.webp');
   background-size: cover;
   background-position: center;
@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   position: relative;
-  margin: clamp(2.5rem, 5vw, 6rem) 0;
+  margin: 0;
 }
 
 .featured-container {
@@ -65,5 +65,5 @@
 }
 
 .featured-extras-section {
-  padding-top: 0;
+  padding-top: clamp(1.75rem, 2.5vw, 2.75rem);
 }

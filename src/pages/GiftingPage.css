@@ -1,5 +1,5 @@
 .gifting-page-collections {
-  margin-bottom: clamp(36px, 5vw, 64px);
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
 .gifting-section-heading {
@@ -68,9 +68,9 @@
 }
 
 .gifting-products-section {
-  padding-top: clamp(32px, 4vw, 48px);
+  padding-top: clamp(24px, 3vw, 36px);
   border-top: 1px solid var(--color-border);
-  margin-bottom: clamp(36px, 5vw, 64px);
+  margin-bottom: clamp(28px, 4vw, 44px);
 }
 
 .gifting-bespoke-banner {

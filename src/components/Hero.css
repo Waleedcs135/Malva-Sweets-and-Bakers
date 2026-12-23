@@ -1,11 +1,11 @@
 .hero {
   position: relative;
   height: auto;
-  min-height: clamp(460px, calc(100dvh - var(--header-height)), 760px);
+  min-height: calc(100dvh - var(--header-height) - env(safe-area-inset-top, 0px));
   display: flex;
   align-items: center;
   overflow: hidden;
-  padding-block: clamp(3rem, 6dvh, 5.5rem);
+  padding-block: clamp(2rem, 4dvh, 3.5rem);
   margin-top: calc(var(--header-height) + env(safe-area-inset-top, 0px)); /* Offset for header */
 }
 
@@ -71,7 +71,7 @@
 
 @media (max-width: 768px) {
   .hero {
-    min-height: clamp(420px, 72dvh, 580px);
+    min-height: calc(100dvh - var(--header-height) - env(safe-area-inset-top, 0px));
   }
 
   .hero-bg::after {
